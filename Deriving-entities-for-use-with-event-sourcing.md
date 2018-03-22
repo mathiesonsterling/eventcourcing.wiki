@@ -1,4 +1,4 @@
 Basic concepts  . . . .
-* You MUST provide an empty constructor for your entity.  This is a function of how .NET generics work, and allows the library to create the entity at will.  Possible future enhancements will allow a Load function of the Repository to sidestep this and allow proper DI.
-
+* You get the entity from the repository.  If you've got an empty constructor, just call CreateEntity.  If you don't, you'll need to construct the object, then call RegisterEntity on it instead, passing the constructed instance, with a populated id.
 *Only one handler of an event type is allowed per entity.
+*The attribute searcher will only pick up methods on the last stop in the chain.  This means if you have private event handlers on an entity, and derive from it, these events will not be handled.  Contrarywise, if you have non-private methods handling events, you can't have another handler in the derived class for the same type of event.
